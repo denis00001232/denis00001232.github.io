@@ -3,8 +3,8 @@
  *  1. Сохраняет черновики форм в localStorage (все поля: text, textarea, select,
  *     range, radio, checkbox) и восстанавливает при перезагрузке/возврате на сайт.
  *  2. Перехватывает отправку ЛЮБОЙ формы и шлёт данные на локальный бэкенд
- *     POST /api/lead (никуда наружу не уходит) — после этого показывает успех
- *     и очищает черновик.
+ *     POST /api/lead (никуда наружу не уходит) — после этого показывает успех,
+ *     черновик при этом остаётся (по требованию).
  *  3. В правом нижнем углу — кнопка «Заявки», ведущая на /leads.
  *
  * Вставляется в <body> каждой страницы локального зеркала.
@@ -154,10 +154,7 @@
   /* ---------- перехват отправки → локальный бэкенд ---------- */
 
   function showSuccess(form) {
-    clear(form);
-    var badge = form.parentElement ? form.parentElement.querySelector('.demo-draft-badge') : null;
-    if (badge) badge.remove();
-
+    // Черновик НЕ удаляем — по требованию он должен оставаться после отправки.
     var box = form.querySelector('.js-successbox, .t-form__successbox');
     if (box) {
       box.style.display = 'block';
